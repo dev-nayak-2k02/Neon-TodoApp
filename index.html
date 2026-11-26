@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>Neon Tasks</title>
+</head>
+
+<body class="min-h-screen text-white">
+
+    <main class="min-h-screen flex items-center justify-center p-5">
+
+        <section class="todo-container w-full max-w-xl p-6 sm:p-9">
+
+            <!-- Header -->
+            <header class="text-center mb-9">
+
+                <p class="text-xs tracking-[0.5em] neon-cyan mb-3">
+                    SYSTEM ONLINE // 2089
+                </p>
+
+                <h1 class="font-orbitron text-3xl sm:text-4xl font-bold neon-pink">
+                    NEON TASKS
+                </h1>
+
+                <p class="text-gray-400 text-sm mt-3">
+                    Organize your chaos. Own your time.
+                </p>
+
+            </header>
+
+            <!-- Task Input -->
+            <form id="todo-form" class="flex gap-3 mb-7">
+
+                <input
+                    type="text"
+                    id="todo-input"
+                    placeholder="Enter your next mission..."
+                    autocomplete="off"
+                    class="task-input flex-1 min-w-0 px-4 py-4 rounded-xl text-sm"
+                >
+
+                <button
+                    type="submit"
+                    id="add-task"
+                    class="add-btn px-5 rounded-xl font-bold text-sm"
+                >
+                    + ADD
+                </button>
+
+            </form>
+
+            <!-- Task Information -->
+            <div class="flex justify-between items-center mb-5">
+
+                <h2 class="font-orbitron text-sm neon-cyan tracking-wider">
+                    YOUR MISSIONS
+                </h2>
+
+                <span id="task-count"
+                    class="text-xs text-gray-400 tracking-wider">
+                    00 TASKS
+                </span>
+
+            </div>
+
+            <!-- Task List -->
+            <ul id="todo-list" class="space-y-3">
+
+                
+
+            </ul>
+
+            <!-- Empty State -->
+            <p id="empty-message" class="hidden text-center text-gray-500 text-sm py-8">
+                No missions available. Add a new task!
+            </p>
+
+            <!-- Footer -->
+            <footer class="mt-8 pt-5 border-t border-purple-500/20">
+
+                <div class="flex justify-between items-center">
+
+                    <p class="text-xs text-gray-500 tracking-widest">
+                        NEON OS v1.0
+                    </p>
+
+                    <button
+                        id="clear-all"
+                        type="button"
+                        class="clearAll text-xs text-pink-400 hover:text-pink-300 transition"
+                    >
+                        CLEAR ALL TASKS
+                    </button>
+
+                </div>
+
+                <p class="text-center text-[10px] text-gray-600 mt-5 tracking-[0.3em]">
+                    DESIGNED FOR THE FUTURE
+                </p>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

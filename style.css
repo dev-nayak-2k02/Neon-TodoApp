@@ -1,0 +1,378 @@
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+
+    background:
+        radial-gradient(circle at 15% 20%, #42145d 0%, transparent 35%),
+        radial-gradient(circle at 85% 80%, #142b60 0%, transparent 35%),
+        #090512;
+
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* =========================
+   MAIN GLASS CONTAINER
+========================= */
+
+.todo-container {
+    background: rgba(25, 14, 43, 0.72);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 0, 200, 0.25);
+    border-radius: 24px;
+
+    padding: 36px;
+
+    box-shadow:
+        0 0 30px rgba(255, 0, 200, 0.12),
+        0 0 80px rgba(0, 220, 255, 0.08),
+        inset 0 0 25px rgba(255, 255, 255, 0.02);
+}
+
+.font-orbitron {
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.neon-pink {
+    color: #ff3cac;
+
+    text-shadow:
+        0 0 5px #ff3cac,
+        0 0 15px #ff3cac,
+        0 0 30px rgba(255, 60, 172, 0.6);
+}
+
+.neon-cyan {
+    color: #00f5ff;
+
+    text-shadow: 0 0 8px rgba(0, 245, 255, 0.7);
+}
+
+/* =========================
+   INPUT SECTION
+========================= */
+
+#todo-form {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.task-input {
+    flex: 1;
+    min-width: 0;
+    height: 52px;
+
+    padding: 0 18px;
+
+    background: rgba(255, 255, 255, 0.045);
+
+    border: 1px solid rgba(0, 245, 255, 0.25);
+    border-radius: 12px;
+
+    color: white;
+    font-size: 14px;
+
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.task-input::placeholder {
+    color: #77708b;
+}
+
+.task-input:focus {
+    border-color: #00f5ff;
+
+    box-shadow:
+        0 0 0 3px rgba(0, 245, 255, 0.08),
+        0 0 15px rgba(0, 245, 255, 0.15);
+}
+
+/* Add Button */
+
+.add-btn {
+    min-width: 90px;
+    height: 52px;
+
+    padding: 0 20px;
+
+    background: #ff3cac;
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 12px rgba(255, 60, 172, 0.35);
+
+    transition: all 0.25s ease;
+}
+
+.add-btn:hover {
+    background: #ff65bf;
+
+    box-shadow: 0 0 22px rgba(255, 60, 172, 0.65);
+
+    transform: translateY(-2px);
+}
+
+.add-btn:active {
+    transform: scale(0.96);
+}
+
+/* =========================
+   TASK HEADER
+========================= */
+
+#task-count {
+    padding: 7px 12px;
+
+    background: rgba(0, 245, 255, 0.07);
+
+    border: 1px solid rgba(0, 245, 255, 0.15);
+    border-radius: 20px;
+
+    color: #00f5ff;
+}
+
+/* =========================
+   TASK CARDS
+========================= */
+
+#todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-height: 64px;
+
+    padding: 14px 16px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 13px;
+
+    backdrop-filter: blur(10px);
+
+    transition: all 0.25s ease;
+}
+
+.task-item:hover {
+    background: rgba(0, 245, 255, 0.045);
+
+    border-color: rgba(0, 245, 255, 0.4);
+
+    transform: translateX(3px);
+
+    box-shadow: 0 0 15px rgba(0, 245, 255, 0.07);
+}
+
+.task-text {
+    flex: 1;
+    min-width: 0;
+
+    color: #e6e1f0;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   CHECKBOX
+========================= */
+
+.task-checkbox {
+    appearance: none;
+
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    border: 1.5px solid #00f5ff;
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.task-checkbox:checked {
+    background: #00f5ff;
+
+    box-shadow: 0 0 12px rgba(0, 245, 255, 0.7);
+}
+
+.task-checkbox:checked::after {
+    content: '✓';
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #090512;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.task-item:has(.task-checkbox:checked) .task-text {
+    text-decoration: line-through;
+    color: #77708b;
+    opacity: 0.65;
+}
+
+/* =========================
+   DELETE BUTTON
+========================= */
+
+.delete-btn {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: rgba(255, 60, 172, 0.07);
+
+    border: 1px solid rgba(255, 60, 172, 0.15);
+    border-radius: 8px;
+
+    color: #ff3cac;
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+    background: rgba(255, 0, 0, 0.12);
+
+    border-color: #ff3cac;
+
+    color: #ff6b8a;
+
+    box-shadow: 0 0 12px rgba(255, 60, 172, 0.3);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    margin-top: 32px;
+    padding-top: 22px;
+}
+
+#clear-all {
+    padding: 8px 12px;
+
+    border-radius: 8px;
+
+    transition: all 0.2s ease;
+}
+
+#clear-all:hover {
+    background: rgba(255, 60, 172, 0.08);
+    text-shadow: 0 0 10px #ff3cac;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+#empty-message {
+    padding: 36px 12px;
+
+    color: #77708b;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+.task-item {
+    animation: appear 0.3s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVENESS
+========================= */
+
+@media (max-width: 480px) {
+
+    .todo-container {
+        padding: 22px 17px;
+        border-radius: 18px;
+    }
+
+    #todo-form {
+        gap: 8px;
+    }
+
+    .task-input {
+        padding: 0 12px;
+        font-size: 12px;
+    }
+
+    .add-btn {
+        min-width: 72px;
+        padding: 0 12px;
+        font-size: 11px;
+    }
+
+    .task-item {
+        padding: 12px;
+    }
+}
