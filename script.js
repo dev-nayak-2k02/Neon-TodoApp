@@ -53,6 +53,7 @@ function taskCounter() {
     taskCountBox.innerHTML = `00 Tasks`;
   }
 }
+taskCounter()
 
 // Load previously saved tasks
 renderTasks();
