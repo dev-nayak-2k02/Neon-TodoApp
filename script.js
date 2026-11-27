@@ -1,19 +1,18 @@
-
 let inp = document.querySelector("#todo-input");
 let form = document.querySelector("#todo-form");
 let btn = document.querySelector(".add-btn");
 let clearButton = document.querySelector(".clearAll");
 let ul = document.querySelector("#todo-list");
 let emptyMessage = document.querySelector("#empty-message");
+let taskCountBox = document.querySelector("task-count");
+let countTasks = 0;
 
 let taskHolderArray = JSON.parse(localStorage.getItem("tasks")) || [];
 
 // Create a new list item
 function createList(task) {
   let li = document.createElement("li");
-
   li.className = "task-item flex items-center gap-3 p-4 rounded-xl";
-
   li.dataset.id = task.id;
 
   li.innerHTML = `
@@ -36,12 +35,22 @@ function saveTasks() {
 // Render all tasks
 function renderTasks() {
   ul.innerHTML = "";
-
   taskHolderArray.forEach((element) => {
     createList(element);
   });
-
   emptyMessage?.classList.toggle("hidden", taskHolderArray.length !== 0);
+}
+
+//set number of tasks
+function taskCounter() {
+  if (taskHolderArray.length !== 0) {
+    taskHolderArray.forEach((element) => {
+      count++;
+    });
+    taskCountBox.innerHTML = `${count} Tasks`;
+  } else {
+    taskCountBox.innerHTML = `00 Tasks`;
+  }
 }
 
 // Load previously saved tasks
