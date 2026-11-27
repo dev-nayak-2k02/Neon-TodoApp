@@ -38,6 +38,7 @@ function renderTasks() {
   taskHolderArray.forEach((element) => {
     createList(element);
   });
+  taskCounter();
   emptyMessage?.classList.toggle("hidden", taskHolderArray.length !== 0);
 }
 
