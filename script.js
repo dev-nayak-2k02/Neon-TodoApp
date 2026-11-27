@@ -46,14 +46,14 @@ function renderTasks() {
 function taskCounter() {
   if (taskHolderArray.length !== 0) {
     taskHolderArray.forEach((element) => {
-      count++;
+      countTasks++;
     });
-    taskCountBox.innerHTML = `${count} Tasks`;
+    taskCountBox.innerHTML = `${countTasks} Tasks`;
   } else {
     taskCountBox.innerHTML = `00 Tasks`;
   }
 }
-taskCounter()
+
 
 // Load previously saved tasks
 renderTasks();
@@ -74,7 +74,7 @@ form.addEventListener("submit", function (event) {
 
   saveTasks();
   renderTasks();
-
+  taskCounter();
   form.reset();
 });
 
