@@ -4,7 +4,7 @@ let btn = document.querySelector(".add-btn");
 let clearButton = document.querySelector(".clearAll");
 let ul = document.querySelector("#todo-list");
 let emptyMessage = document.querySelector("#empty-message");
-let taskCountBox = document.querySelector("task-count");
+let taskCountBox = document.querySelector("#task-count");
 let countTasks = 0;
 
 let taskHolderArray = JSON.parse(localStorage.getItem("tasks")) || [];
@@ -44,16 +44,8 @@ function renderTasks() {
 
 //set number of tasks
 function taskCounter() {
-  if (taskHolderArray.length !== 0) {
-    taskHolderArray.forEach((element) => {
-      countTasks++;
-    });
-    taskCountBox.innerHTML = `${countTasks} Tasks`;
-  } else {
-    taskCountBox.innerHTML = `00 Tasks`;
-  }
+  taskCountBox.textContent = `${taskHolderArray.length} Tasks`;
 }
-
 
 // Load previously saved tasks
 renderTasks();
